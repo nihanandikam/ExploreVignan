@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Campus image placeholder">
+  <rect width="1600" height="640" fill="#D9DEE8"/>
+  <rect y="430" width="1600" height="210" fill="#B9C4B4"/>
+  <g fill="#C3CAD8">
+    <rect x="180" y="250" width="360" height="190"/>
+    <rect x="600" y="190" width="420" height="250"/>
+    <rect x="1080" y="270" width="320" height="170"/>
+  </g>
+  <g fill="#E8ECF3">
+    <rect x="215" y="285" width="40" height="50"/><rect x="285" y="285" width="40" height="50"/><rect x="355" y="285" width="40" height="50"/><rect x="425" y="285" width="40" height="50"/>
+    <rect x="640" y="225" width="44" height="56"/><rect x="716" y="225" width="44" height="56"/><rect x="792" y="225" width="44" height="56"/><rect x="868" y="225" width="44" height="56"/><rect x="944" y="225" width="44" height="56"/>
+    <rect x="1115" y="305" width="40" height="50"/><rect x="1185" y="305" width="40" height="50"/><rect x="1255" y="305" width="40" height="50"/>
+  </g>
+  <rect x="780" y="440" width="40" height="200" fill="#A7B2A2"/>
+</svg>
