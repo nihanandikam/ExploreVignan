@@ -110,11 +110,11 @@ export const categories = [
     description: 'Academic and administrative buildings across the campus.',
     icon: 'Building2',
     subcategories: [
-      block('A-Block', 'A Block', 'Vijaya Bhuvanam Block', { icon: 'Building2', location: TBD, floors: 5 }),
-      block('H-Block', 'H-Block', 'Visweswaraiah Block', { icon: 'Building2', location: TBD, floors: 5 }),
-      block('N-Block', 'N-Block', 'Nagarjuna Block', { icon: 'Building2', location: TBD, floors: 5 }),
-      block('P-Block', 'P-Block', 'Pharmacy Block', { icon: 'Building2', location: TBD, floors: 5 }),
-      block('U-Block', 'U Block', 'Aryabhatta Block', { icon: 'Building2', location: TBD, floors: 5 }),
+      block('A-Block', 'A Block', 'Vijaya Bhuvanam Block', { icon: 'Building2', location: Besides Main Gate, floors: 5 }),
+      block('H-Block', 'H-Block', 'Visweswaraiah Block', { icon: 'Building2', location: Opposite of A-Block, floors: 3 }),
+      block('N-Block', 'N-Block', 'Nagarjuna Block', { icon: 'Building2', location: In-Line of Library, floors: 6 }),
+      block('P-Block', 'P-Block', 'Pharmacy Block', { icon: 'Building2', location: Next to Boys Hostel, floors: 3 }),
+      block('U-Block', 'U Block', 'Aryabhatta Block', { icon: 'Building2', location: Back of N-Block, floors: 4 }),
     ],
   },
   {
