@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Building2 } from 'lucide-react';
 import { getIcon } from '../utils/icons.js';
-import { getBlock, getBlockContents } from '../data/campusData.js';
+import { getBlock, getBlockContents, TBD } from '../data/campusData.js';
 import SmartImage from './SmartImage.jsx';
 import ItemList from './ItemList.jsx';
 
 export default function DetailView({ item, category }) {
   const parentBlock = item.blockId ? getBlock(item.blockId) : null;
+  const showBlockRow = Boolean(parentBlock) || Boolean(category.showBlockRow);
   const isBlock = category.id === 'blocks';
   const contents = isBlock ? getBlockContents(item.id) : [];
 
@@ -23,18 +24,22 @@ export default function DetailView({ item, category }) {
           <p className="detail-lead">{item.description}</p>
           <p className="detail-text">{item.details}</p>
 
-          {(item.info?.length > 0 || parentBlock) && (
+          {(item.info?.length > 0 || showBlockRow) && (
             <dl className="info-list">
-              {parentBlock && (
+              {showBlockRow && (
                 <div className="info-row">
                   <dt>
                     <span className="info-icon"><Building2 size={16} aria-hidden="true" /></span>
                     Block
                   </dt>
                   <dd>
-                    <Link to={`/category/blocks/${parentBlock.id}`}>
-                      {parentBlock.name} ({parentBlock.description})
-                    </Link>
+                    {parentBlock ? (
+                      <Link to={`/category/blocks/${parentBlock.id}`}>
+                        {parentBlock.name} ({parentBlock.description})
+                      </Link>
+                    ) : (
+                      TBD
+                    )}
                   </dd>
                 </div>
               )}

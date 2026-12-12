@@ -52,9 +52,9 @@ const blockInfo = infoRows([
   ['floors', 'No. of Floors', 'Layers'],
 ]);
 const dignitaryInfo = infoRows([
+  ['name', 'Name', 'User'],
   ['designation', 'Designation', 'Landmark'],
   ['office', 'Office', 'MapPin'],
-  ['contact', 'Contact', 'Phone'],
   ['email', 'Email', 'Mail'],
 ]);
 const officeInfo = infoRows([
@@ -63,21 +63,19 @@ const officeInfo = infoRows([
   ['timings', 'Timings', 'Clock'],
   ['contact', 'Contact', 'Phone'],
 ]);
+// Seminar halls: the block (set with `inBlock`) already tells the location.
 const seminarInfo = infoRows([
-  ['location', 'Location', 'MapPin'],
   ['floor', 'Floor', 'Layers'],
   ['capacity', 'Seating Capacity', 'Users'],
-  ['contact', 'Contact', 'Phone'],
 ]);
+// Departments: the "Block" row is added automatically (showBlockRow below).
 const departmentInfo = infoRows([
   ['floor', 'Floor', 'Layers'],
   ['hod', 'Head of Department', 'User'],
-  ['contact', 'Contact', 'Phone'],
 ]);
 const otherInfo = infoRows([
   ['location', 'Location', 'MapPin'],
   ['timings', 'Timings', 'Clock'],
-  ['contact', 'Contact', 'Phone'],
 ]);
 
 // Item factory: everything except the known keys is treated as a field value for that item.
@@ -110,11 +108,11 @@ export const categories = [
     description: 'Academic and administrative buildings across the campus.',
     icon: 'Building2',
     subcategories: [
-      block('A-Block', 'A Block', 'Vijaya Bhuvanam Block', { icon: 'Building2', location: Besides Main Gate, floors: 5 }),
-      block('H-Block', 'H-Block', 'Visweswaraiah Block', { icon: 'Building2', location: Opposite of A-Block, floors: 3 }),
-      block('N-Block', 'N-Block', 'Nagarjuna Block', { icon: 'Building2', location: In-Line of Library, floors: 6 }),
-      block('P-Block', 'P-Block', 'Pharmacy Block', { icon: 'Building2', location: Next to Boys Hostel, floors: 3 }),
-      block('U-Block', 'U Block', 'Aryabhatta Block', { icon: 'Building2', location: Back of N-Block, floors: 4 }),
+      block('A-Block', 'A Block', 'Vijaya Bhuvanam Block', { icon: 'Building2', location: "Besides Main Gate", floors: 5 }),
+      block('H-Block', 'H-Block', 'Visweswaraiah Block', { icon: 'Building2', location: "Opposite of A-Block", floors: 3 }),
+      block('N-Block', 'N-Block', 'Nagarjuna Block', { icon: 'Building2', location: "In-Line of Library", floors: 6 }),
+      block('P-Block', 'P-Block', 'Pharmacy Block', { icon: 'Building2', location: "Next to Boys Hostel", floors: 3 }),
+      block('U-Block', 'U Block', 'Aryabhatta Block', { icon: 'Building2', location: "Back of N-Block", floors: 4 }),
     ],
   },
   {
@@ -123,10 +121,10 @@ export const categories = [
     description: 'The leadership of the university and where to meet them.',
     icon: 'Users',
     subcategories: [
-      dignitary('chairman', 'Chairman', 'Dr. L. Rathaiah, Chairman of Vignan’s Group.', { icon: 'Landmark', designation: 'Chairman' }),
-      dignitary('chancellor', 'Chancellor', 'Dr. Pavuluri Subbarao.', { icon: 'Landmark', designation: 'Chancellor' }),
-      dignitary('vice-chancellor', 'Vice-Chancellor', 'Prof. K. V. Krishna Kishore.', { icon: 'GraduationCap', designation: 'Vice-Chancellor' }),
-      dignitary('registrar', 'Registrar', 'Dr. P. M. V. Rao.', { icon: 'ClipboardList', designation: 'Registrar' }),
+      dignitary('chairman', 'Chairman', 'Dr. L. Rathaiah, Chairman of Vignan’s Group.', { icon: 'Landmark', name: 'Dr. L. Rathaiah', designation: 'Chairman' }),
+      dignitary('chancellor', 'Chancellor', 'Dr. Pavuluri Subbarao.', { icon: 'Landmark', name: 'Dr. Pavuluri Subbarao', designation: 'Chancellor' }),
+      dignitary('vice-chancellor', 'Vice-Chancellor', 'Prof. K. V. Krishna Kishore.', { icon: 'GraduationCap', name: 'Prof. K. V. Krishna Kishore', designation: 'Vice-Chancellor' }),
+      dignitary('registrar', 'Registrar', 'Dr. P. M. V. Rao.', { icon: 'ClipboardList', name: 'Dr. P. M. V. Rao', designation: 'Registrar' }),
     ],
   },
   {
@@ -149,17 +147,21 @@ export const categories = [
     description: 'Seminar halls, auditoriums and event venues.',
     icon: 'Presentation',
     subcategories: [
-      seminar('sangamam-seminar-hall', 'Sangamam Seminar Hall', 'Seminar hall in A Block used for guest lectures.', { icon: 'Presentation', inBlock: 'A-Block' }),
+      seminar('sangamam-seminar-hall', 'Sangamam Seminar Hall', 'Seminar hall in A Block used for guest lectures.', { icon: 'Presentation', inBlock: 'A-Block', floor: '5th floor' }),
+      seminar('spoorty-seminar-hall', 'Spoorty Seminar Hall', 'Seminar hall in A Block used for Events.', { icon: 'Presentation', inBlock: 'A-Block', floor: '4th floor' }),
+      seminar('sangamithra-seminar-hall', 'Sangamithra Seminar Hall', 'Seminar hall in A Block used for Training and Workshops.', { icon: 'Presentation', inBlock: 'A-Block', floor: 'Ground floor' }),
       seminar('visweswaraiah-seminar-hall', 'Visweswaraiah Seminar Hall', 'Seminar and gallery hall in Visweswaraiah Block.', { icon: 'Presentation', inBlock: 'H-Block' }),
       seminar('aryabhatta-gallery-hall', 'Aryabhatta Gallery Hall', 'Seminar and gallery hall in Aryabhatta Block.', { icon: 'Presentation', inBlock: 'U-Block' }),
       seminar('open-air-theatre', 'Open-Air Theatre', 'Outdoor venue for cultural events and festivals.', { icon: 'Theater' }),
     ],
   },
+  
   {
     id: 'departments',
     name: 'Departments',
     description: 'Academic departments grouped under the schools.',
     icon: 'GraduationCap',
+    showBlockRow: true,
     subcategories: [
       department('cse', 'Computer Science and Engineering', 'School of Computing and Informatics.', { icon: 'Cpu' }),
       department('acse', 'Advanced Computer Science and Engineering', 'School of Computing and Informatics.', { icon: 'Cpu' }),
